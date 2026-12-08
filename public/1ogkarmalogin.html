@@ -206,7 +206,7 @@
             localStorage.setItem("tema", escuro ? "dark" : "light");
         });
 
-        // ---------- helpers ----------
+   
         const $ = id => document.getElementById(id);
         const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 
@@ -247,7 +247,6 @@
         }
         $("btn-sair").onclick = async () => { await OGAuth.sair(); atualizarTela(); };
 
-        // chegou pelo link "esqueci minha senha" do e-mail
         OGAuth.aoMudar(evento => {
             if (evento === "PASSWORD_RECOVERY") { modoRecuperacao = true; atualizarTela(); }
         });
