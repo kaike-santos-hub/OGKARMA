@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG KARMA - Entrar / Cadastre-se</title>
+    <link rel="stylesheet" href="1ogkarma.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="topbar">
+        <div class="logo">OG KARMA</div>
+        <ul class="menu">
+            <li><a href="1ogkarma.html">Início</a></li>
+            <li><a href="1ogkarma.html#catalogo">Últimos produtos</a></li>
+            <li><a href="1ogkarmaroupa.html">Roupas</a></li>
+            <li><a href="1ogkarmapecas.html">Skate</a></li>
+            <li><a href="1ogkarmalogin.html" id="menu-conta" class="menu-login">👤 Entrar / Cadastre-se</a></li>
+        </ul>
+    </nav>
+
+    <section class="auth-section">
+        <div class="auth-wrapper">
+
+            <div class="auth-card auth-conta" id="painel-conta" hidden>
+                <h2>Minha conta</h2>
+                <p class="auth-sub">Você está conectado como:</p>
+                <p class="auth-conta-nome" id="conta-nome"></p>
+                <p class="auth-conta-email" id="conta-email"></p>
+
+                <form id="form-perfil" novalidate style="text-align:left;margin-bottom:10px;">
+                    <div class="auth-campo">
+                        <label for="perfil-nome">Nome completo</label>
+                        <input type="text" id="perfil-nome" autocomplete="name">
+                        <small class="auth-erro" data-erro="perfil-nome"></small>
+                    </div>
+                    <div class="auth-campo">
+                        <label for="perfil-tel">Telefone / WhatsApp</label>
+                        <input type="tel" id="perfil-tel" autocomplete="tel" maxlength="15">
+                        <small class="auth-erro" data-erro="perfil-tel"></small>
+                    </div>
+                    <div class="auth-msg" id="msg-perfil" role="alert"></div>
+                    <button type="submit" class="auth-btn auth-btn-sec">Salvar alterações</button>
+                </form>
+
+                <a href="1ogkarma.html" class="auth-btn" style="text-align:center;text-decoration:none;">Continuar
+                    comprando</a>
+                <button type="button" class="auth-btn auth-btn-sec" id="btn-sair">Sair da conta</button>
+            </div>
+
+            <div class="auth-card auth-conta" id="painel-nova-senha" hidden>
+                <h2>Nova senha</h2>
+                <p class="auth-sub">Defina uma nova senha para a sua conta.</p>
+                <form id="form-nova-senha" novalidate style="text-align:left;">
+                    <div class="auth-campo">
+                        <label for="nova-senha">Nova senha</label>
+                        <div class="auth-senha">
+                            <input type="password" id="nova-senha" autocomplete="new-password"
+                                placeholder="Mínimo 6 caracteres">
+                            <button type="button" class="auth-olho" data-alvo="nova-senha"
+                                aria-label="Mostrar senha">👁</button>
+                        </div>
+                        <small class="auth-erro" data-erro="nova-senha"></small>
+                    </div>
+                    <div class="auth-campo">
+                        <label for="nova-senha2">Confirmar nova senha</label>
+                        <div class="auth-senha">
+                            <input type="password" id="nova-senha2" autocomplete="new-password"
+                                placeholder="Repita a senha">
+                            <button type="button" class="auth-olho" data-alvo="nova-senha2"
+                                aria-label="Mostrar senha">👁</button>
+                        </div>
+                        <small class="auth-erro" data-erro="nova-senha2"></small>
+                    </div>
+                    <div class="auth-msg" id="msg-nova-senha" role="alert"></div>
+                    <button type="submit" class="auth-btn">Salvar nova senha</button>
+                </form>
+            </div>
+
+            <div class="auth-tabs" id="auth-tabs">
+                <button type="button" class="auth-tab ativa" data-alvo="login">Entrar</button>
+                <button type="button" class="auth-tab" data-alvo="cadastro">Criar conta</button>
+            </div>
+
+            <div class="auth-grid" id="auth-grid">
+
+                <!-- LOGIN -->
+                <div class="auth-card" id="card-login">
+                    <h2>Já sou cliente</h2>
+                    <p class="auth-sub">Entre com seu e-mail e senha.</p>
+
+                    <form id="form-login" novalidate>
+                        <div class="auth-campo">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" autocomplete="email" placeholder="seu@email.com">
+                            <small class="auth-erro" data-erro="login-email"></small>
+                        </div>
+                        <div class="auth-campo">
+                            <label for="login-senha">Senha</label>
+                            <div class="auth-senha">
+                                <input type="password" id="login-senha" autocomplete="current-password"
+                                    placeholder="Sua senha">
+                                <button type="button" class="auth-olho" data-alvo="login-senha"
+                                    aria-label="Mostrar senha">👁</button>
+                            </div>
+                            <small class="auth-erro" data-erro="login-senha"></small>
+                        </div>
+
+                        <div class="auth-linha">
+                            <label class="auth-check"><input type="checkbox" id="login-lembrar" checked> Manter
+                                conectado</label>
+                            <a href="#" id="link-esqueci">Esqueci minha senha</a>
+                        </div>
+
+                        <div class="auth-msg" id="msg-login" role="alert"></div>
+                        <button type="submit" class="auth-btn">Entrar</button>
+                    </form>
+
+                    <!-- Esqueci a senha -->
+                    <form id="form-esqueci" novalidate hidden>
+                        <p class="auth-sub">Digite seu e-mail e enviaremos as instruções para redefinir a senha.</p>
+                        <div class="auth-campo">
+                            <label for="esqueci-email">E-mail</label>
+                            <input type="email" id="esqueci-email" placeholder="seu@email.com">
+                            <small class="auth-erro" data-erro="esqueci-email"></small>
+                        </div>
+                        <div class="auth-msg" id="msg-esqueci" role="alert"></div>
+                        <button type="submit" class="auth-btn">Enviar link</button>
+                        <button type="button" class="auth-btn auth-btn-sec" id="voltar-login">Voltar</button>
+                    </form>
+                </div>
+
+                <!-- CADASTRO -->
+                <div class="auth-card" id="card-cadastro">
+                    <h2>Criar conta</h2>
+                    <p class="auth-sub">Cadastre-se e fortaleça a OG KARMA.</p>
+
+                    <form id="form-cadastro" novalidate>
+                        <div class="auth-campo">
+                            <label for="cad-nome">Nome completo</label>
+                            <input type="text" id="cad-nome" autocomplete="name" placeholder="Seu nome">
+                            <small class="auth-erro" data-erro="cad-nome"></small>
+                        </div>
+                        <div class="auth-campo">
+                            <label for="cad-email">E-mail</label>
+                            <input type="email" id="cad-email" autocomplete="email" placeholder="seu@email.com">
+                            <small class="auth-erro" data-erro="cad-email"></small>
+                        </div>
+                        <div class="auth-campo">
+                            <label for="cad-tel">Telefone / WhatsApp</label>
+                            <input type="tel" id="cad-tel" autocomplete="tel" placeholder="(11) 90000-0000"
+                                maxlength="15">
+                            <small class="auth-erro" data-erro="cad-tel"></small>
+                        </div>
+                        <div class="auth-campo">
+                            <label for="cad-senha">Senha</label>
+                            <div class="auth-senha">
+                                <input type="password" id="cad-senha" autocomplete="new-password"
+                                    placeholder="Mínimo 6 caracteres">
+                                <button type="button" class="auth-olho" data-alvo="cad-senha"
+                                    aria-label="Mostrar senha">👁</button>
+                            </div>
+                            <div class="auth-forca"><span id="forca-barra"></span></div>
+                            <small class="auth-erro" data-erro="cad-senha"></small>
+                        </div>
+                        <div class="auth-campo">
+                            <label for="cad-senha2">Confirmar senha</label>
+                            <div class="auth-senha">
+                                <input type="password" id="cad-senha2" autocomplete="new-password"
+                                    placeholder="Repita a senha">
+                                <button type="button" class="auth-olho" data-alvo="cad-senha2"
+                                    aria-label="Mostrar senha">👁</button>
+                            </div>
+                            <small class="auth-erro" data-erro="cad-senha2"></small>
+                        </div>
+
+                        <label class="auth-check" style="margin-bottom:12px;">
+                            <input type="checkbox" id="cad-termos"> <span>Li e aceito os termos de uso e a <a
+                                    href="1ogkarmaprivacidade.html" target="_blank" rel="noopener"
+                                    style="color:inherit;font-weight:600;">política de privacidade</a></span>
+                        </label>
+                        <small class="auth-erro" data-erro="cad-termos"></small>
+
+                        <div class="auth-msg" id="msg-cadastro" role="alert"></div>
+                        <button type="submit" class="auth-btn">Criar minha conta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <button id="mudar-tema">🌙</button>
+
+    <script src="1ogkarmaauth.js"></script>
+    <script>
+
+        const btnTema = document.getElementById("mudar-tema");
+        if (localStorage.getItem("tema") === "dark") { document.body.classList.add("dark"); btnTema.textContent = "☀️"; }
+        btnTema.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            const escuro = document.body.classList.contains("dark");
+            btnTema.textContent = escuro ? "☀️" : "🌙";
+            localStorage.setItem("tema", escuro ? "dark" : "light");
+        });
+
+        // ---------- helpers ----------
+        const $ = id => document.getElementById(id);
+        const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+        function erro(id, texto) {
+            const el = document.querySelector(`[data-erro="${id}"]`);
+            if (el) el.textContent = texto || "";
+            const campo = $(id);
+            if (campo) campo.classList.toggle("invalido", !!texto);
+        }
+        function limparErros(form) {
+            form.querySelectorAll(".auth-erro").forEach(e => e.textContent = "");
+            form.querySelectorAll("input").forEach(i => i.classList.remove("invalido"));
+        }
+        function msg(id, texto, tipo) {
+            const el = $(id);
+            el.textContent = texto || "";
+            el.className = "auth-msg" + (texto ? " " + tipo : "");
+        }
+
+        let modoRecuperacao = false;
+
+        function mostrarTela(s) {
+            const logado = !!s && !modoRecuperacao;
+            $("painel-conta").hidden = !logado;
+            $("painel-nova-senha").hidden = !modoRecuperacao;
+            $("auth-grid").hidden = logado || modoRecuperacao;
+            $("auth-tabs").hidden = logado || modoRecuperacao;
+            if (logado) {
+                $("conta-nome").textContent = s.nome;
+                $("conta-email").textContent = s.email;
+                $("perfil-nome").value = s.nome;
+                $("perfil-tel").value = s.tel || "";
+            }
+        }
+        async function atualizarTela() {
+            mostrarTela(await OGAuth.usuario());
+            OGAuth.atualizarCabecalho();
+        }
+        $("btn-sair").onclick = async () => { await OGAuth.sair(); atualizarTela(); };
+
+        // chegou pelo link "esqueci minha senha" do e-mail
+        OGAuth.aoMudar(evento => {
+            if (evento === "PASSWORD_RECOVERY") { modoRecuperacao = true; atualizarTela(); }
+        });
+        if (/type=recovery/.test(location.hash)) { modoRecuperacao = true; }
+
+
+        document.querySelectorAll(".auth-tab").forEach(tab => {
+            tab.onclick = () => {
+                document.querySelectorAll(".auth-tab").forEach(t => t.classList.remove("ativa"));
+                tab.classList.add("ativa");
+                $("auth-grid").dataset.aba = tab.dataset.alvo;
+            };
+        });
+        $("auth-grid").dataset.aba = "login";
+        if (location.hash === "#cadastro") document.querySelector('[data-alvo="cadastro"]').click();
+
+
+        document.querySelectorAll(".auth-olho").forEach(b => {
+            b.onclick = () => {
+                const campo = $(b.dataset.alvo);
+                campo.type = campo.type === "password" ? "text" : "password";
+                b.textContent = campo.type === "password" ? "👁" : "◡";
+            };
+        });
+
+
+        function mascaraTel(e) {
+            let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+            if (v.length > 6) v = v.replace(/^(\d{2})(\d{5}|\d{4})(\d{0,4}).*/, "($1) $2-$3");
+            else if (v.length > 2) v = v.replace(/^(\d{2})(\d*)/, "($1) $2");
+            e.target.value = v;
+        }
+        $("cad-tel").addEventListener("input", mascaraTel);
+        $("perfil-tel").addEventListener("input", mascaraTel);
+
+
+        $("cad-senha").addEventListener("input", e => {
+            const s = e.target.value;
+            let p = 0;
+            if (s.length >= 6) p++;
+            if (s.length >= 10) p++;
+            if (/[A-Z]/.test(s) && /[a-z]/.test(s)) p++;
+            if (/\d/.test(s) && /[^A-Za-z0-9]/.test(s)) p++;
+            const barra = $("forca-barra");
+            barra.style.width = (s ? Math.max(p, 1) * 25 : 0) + "%";
+            barra.style.background = ["#c0392b", "#c0392b", "#e6a100", "#2e9e2e", "#1a6b1a"][s ? p : 0];
+        });
+
+        // ---------- LOGIN ----------
+        $("form-login").addEventListener("submit", async ev => {
+            ev.preventDefault();
+            const f = ev.target; limparErros(f); msg("msg-login", "");
+            const email = $("login-email").value.trim();
+            const senha = $("login-senha").value;
+            let ok = true;
+            if (!emailOk(email)) { erro("login-email", "Digite um e-mail válido."); ok = false; }
+            if (!senha) { erro("login-senha", "Digite sua senha."); ok = false; }
+            if (!ok) return;
+
+            const r = await OGAuth.entrar(email, senha, $("login-lembrar").checked);
+            if (!r.ok) { msg("msg-login", r.erro, "erro"); return; }
+            msg("msg-login", "Login realizado! Redirecionando...", "ok");
+            setTimeout(() => location.href = "1ogkarma.html", 800);
+        });
+
+        // ---------- ESQUECI A SENHA ----------
+        $("link-esqueci").onclick = e => {
+            e.preventDefault();
+            $("form-login").hidden = true; $("form-esqueci").hidden = false;
+            $("esqueci-email").value = $("login-email").value;
+        };
+        $("voltar-login").onclick = () => {
+            $("form-esqueci").hidden = true; $("form-login").hidden = false; msg("msg-esqueci", "");
+        };
+        $("form-esqueci").addEventListener("submit", async ev => {
+            ev.preventDefault(); limparErros(ev.target); msg("msg-esqueci", "");
+            const email = $("esqueci-email").value.trim();
+            if (!emailOk(email)) { erro("esqueci-email", "Digite um e-mail válido."); return; }
+            const r = await OGAuth.recuperarSenha(email);
+            if (!r.ok) { msg("msg-esqueci", r.erro, "erro"); return; }
+            msg("msg-esqueci", "Se este e-mail estiver cadastrado, você receberá as instruções para redefinir a senha.", "ok");
+        });
+
+        // ---------- NOVA SENHA ----------
+        $("form-nova-senha").addEventListener("submit", async ev => {
+            ev.preventDefault(); limparErros(ev.target); msg("msg-nova-senha", "");
+            const s1 = $("nova-senha").value, s2 = $("nova-senha2").value;
+            let ok = true;
+            if (s1.length < 6) { erro("nova-senha", "A senha precisa ter pelo menos 6 caracteres."); ok = false; }
+            if (s2 !== s1) { erro("nova-senha2", "As senhas não coincidem."); ok = false; }
+            if (!ok) return;
+            const r = await OGAuth.novaSenha(s1);
+            if (!r.ok) { msg("msg-nova-senha", r.erro, "erro"); return; }
+            msg("msg-nova-senha", "Senha alterada com sucesso! Redirecionando...", "ok");
+            modoRecuperacao = false;
+            history.replaceState(null, "", location.pathname);
+            setTimeout(() => location.href = "1ogkarma.html", 1000);
+        });
+
+        // ---------- PERFIL ----------
+        $("form-perfil").addEventListener("submit", async ev => {
+            ev.preventDefault(); limparErros(ev.target); msg("msg-perfil", "");
+            const nome = $("perfil-nome").value.trim();
+            const tel = $("perfil-tel").value.trim();
+            let ok = true;
+            if (nome.split(/\s+/).filter(Boolean).length < 2) { erro("perfil-nome", "Digite nome e sobrenome."); ok = false; }
+            if (tel.replace(/\D/g, "").length < 10) { erro("perfil-tel", "Digite um telefone com DDD."); ok = false; }
+            if (!ok) return;
+            const r = await OGAuth.atualizarPerfil({ nome, tel });
+            if (!r.ok) { msg("msg-perfil", r.erro, "erro"); return; }
+            msg("msg-perfil", "Dados atualizados!", "ok");
+            atualizarTela();
+        });
+
+        // ---------- CADASTRO ----------
+        $("form-cadastro").addEventListener("submit", async ev => {
+            ev.preventDefault();
+            const f = ev.target; limparErros(f); msg("msg-cadastro", "");
+            const nome = $("cad-nome").value.trim();
+            const email = $("cad-email").value.trim();
+            const tel = $("cad-tel").value.trim();
+            const senha = $("cad-senha").value;
+            const senha2 = $("cad-senha2").value;
+            let ok = true;
+
+            if (nome.split(/\s+/).filter(Boolean).length < 2) { erro("cad-nome", "Digite nome e sobrenome."); ok = false; }
+            if (!emailOk(email)) { erro("cad-email", "Digite um e-mail válido."); ok = false; }
+            if (tel.replace(/\D/g, "").length < 10) { erro("cad-tel", "Digite um telefone com DDD."); ok = false; }
+            if (senha.length < 6) { erro("cad-senha", "A senha precisa ter pelo menos 6 caracteres."); ok = false; }
+            if (senha2 !== senha) { erro("cad-senha2", "As senhas não coincidem."); ok = false; }
+            if (!$("cad-termos").checked) { erro("cad-termos", "Você precisa aceitar os termos."); ok = false; }
+            if (!ok) return;
+
+            const r = await OGAuth.cadastrar({ nome, email, tel, senha });
+            if (!r.ok) { msg("msg-cadastro", r.erro, "erro"); return; }
+            if (r.confirmar) {
+                msg("msg-cadastro", "Conta criada! Enviamos um e-mail de confirmação. Clique no link para ativar e depois entre.", "ok");
+                return;
+            }
+            msg("msg-cadastro", "Conta criada com sucesso! Redirecionando...", "ok");
+            setTimeout(() => location.href = "1ogkarma.html", 900);
+        });
+
+        atualizarTela();
+    </script>
+</body>
+
+</html>

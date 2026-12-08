@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG KARMA - Política de Privacidade</title>
+    <link rel="stylesheet" href="1ogkarma.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .politica { max-width: 820px; margin: 0 auto; }
+        .politica h1 { color: #145214; font-size: 2rem; margin-bottom: 6px; }
+        .politica h2 { color: #145214; font-size: 1.2rem; margin: 26px 0 8px; }
+        .politica p, .politica li { color: #444; line-height: 1.7; font-size: 0.95rem; }
+        .politica ul { padding-left: 22px; margin: 6px 0; }
+        .politica .atualizado { color: #777; font-size: 0.85rem; margin-bottom: 10px; }
+        body.dark .politica h1, body.dark .politica h2 { color: #ff5c5c !important; }
+        body.dark .politica p, body.dark .politica li { color: #ccc; }
+        body.dark .politica .atualizado { color: #999; }
+    </style>
+</head>
+
+<body>
+    <nav class="topbar">
+        <div class="logo">OG KARMA</div>
+        <ul class="menu">
+            <li><a href="1ogkarma.html">Início</a></li>
+            <li><a href="1ogkarma.html#catalogo">Últimos produtos</a></li>
+            <li><a href="1ogkarmaroupa.html">Roupas</a></li>
+            <li><a href="1ogkarmapecas.html">Skate</a></li>
+            <li><a href="1ogkarmalogin.html" id="menu-conta" class="menu-login">👤 Entrar / Cadastre-se</a></li>
+        </ul>
+    </nav>
+
+    <section class="auth-section">
+        <div class="politica">
+            <h1>Política de Privacidade</h1>
+            <p class="atualizado">Última atualização: 08/12/2026</p>
+
+            <p>A OG KARMA respeita a sua privacidade. Esta política explica quais dados coletamos quando você cria uma conta no nosso site, para que usamos e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
+
+            <h2>1. Dados que coletamos</h2>
+            <ul>
+                <li><strong>Dados de cadastro:</strong> nome completo, e-mail, telefone/WhatsApp e senha.</li>
+                <li><strong>Dados técnicos de sessão:</strong> informações necessárias para manter você conectado, guardadas no seu navegador.</li>
+                <!-- <li><strong>Preferências:</strong> o tema (claro ou escuro) escolhido, guardado apenas no seu navegador.</li> -->
+            </ul>
+
+            <h2>2. Para que usamos seus dados</h2>
+            <ul>
+                <li>Criar e manter a sua conta e permitir o login.</li>
+                <li>Enviar e-mails de confirmação de cadastro e de redefinição de senha.</li>
+                <li>Entrar em contato sobre pedidos e atendimento, quando necessário.</li>
+            </ul>
+
+            <h2>3. Senha</h2>
+            <p>Sua senha nunca é armazenada em texto aberto. Ela é protegida por criptografia pelo nosso provedor de autenticação, e nem a equipe da OG KARMA consegue vê-la.</p>
+
+            <h2>4. Onde os dados ficam</h2>
+            <p>Os dados da conta ficam armazenados no Supabase, nosso provedor de banco de dados e autenticação, com acesso restrito e protegido. Não vendemos nem alugamos seus dados para terceiros.</p>
+
+            <h2>5. Compartilhamento</h2>
+            <p>Seus dados só são compartilhados com prestadores que nos ajudam a operar o site (como hospedagem, autenticação e envio de e-mails), ou quando houver obrigação legal.</p>
+
+            <h2>6. Cookies e armazenamento local</h2>
+            <p>Usamos o armazenamento do navegador (localStorage e sessionStorage) para manter sua sessão ativa, se você desmarcar "Manter conectado", a sessão é encerrada quando fechar o navegador.</p>
+
+            <h2>7. Seus direitos</h2>
+            <p>Pela LGPD, você pode a qualquer momento:</p>
+            <ul>
+                <li>Confirmar que tratamos seus dados e acessá-los;</li>
+                <li>Corrigir dados incompletos ou desatualizados (você pode editar nome e telefone em "Minha conta");</li>
+                <li>Pedir a exclusão da sua conta e dos seus dados;</li>
+                <li>Revogar o consentimento dado neste cadastro.</li>
+            </ul>
+
+            <h2>8. Retenção</h2>
+            <p>Mantemos seus dados enquanto a conta estiver ativa. Ao solicitar a exclusão, removemos as informações, salvo as que precisarmos guardar por obrigação legal.</p>
+
+            <h2>9. Contato</h2>
+            <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, fale com a gente pelos canais de atendimento da OG KARMA.</p>
+
+            <h2>10. Alterações</h2>
+            <p>Podemos atualizar esta política. Quando isso acontecer, a data no topo da página será alterada.</p>
+
+            <p style="margin-top:28px;"><a href="1ogkarmalogin.html#cadastro" style="color:#145214;font-weight:600;">← Voltar ao cadastro</a></p>
+        </div>
+    </section>
+
+    <button id="mudar-tema">🌙</button>
+
+    <script>
+        const btnTema = document.getElementById("mudar-tema");
+        if (localStorage.getItem("tema") === "dark") { document.body.classList.add("dark"); btnTema.textContent = "☀️"; }
+        btnTema.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            const escuro = document.body.classList.contains("dark");
+            btnTema.textContent = escuro ? "☀️" : "🌙";
+            localStorage.setItem("tema", escuro ? "dark" : "light");
+        });
+    </script>
+    <script src="1ogkarmaauth.js"></script>
+</body>
+</html>
