@@ -19,14 +19,15 @@
 </head>
 
 <body>
-    <!-- Barra de cima -->
+ 
     <nav class="topbar">
         <div class="logo">OG KARMA</div>
         <ul class="menu">
             <li><a href="1ogkarma.html#inicio">Início</a></li>
-            <li><a href="1ogkarma.html#catalogo">Destaques</a></li>
+            <li><a href="1ogkarma.html#catalogo">Últimos produtos</a></li>
             <li><a href="1ogkarmaroupa.html">Roupas</a></li>
             <li><a href="1ogkarmapecas.html">Skate</a></li>
+            <li><a href="1ogkarmalogin.html" id="menu-conta" class="menu-login">👤 Entrar / Cadastre-se</a></li>
             <!-- <li><a href="#hero">Duvidas</a></li> -->
         </ul>
     </nav>
@@ -42,7 +43,7 @@
             <input type="text" id="mensagem" name="mensagem" required /><br><br>
             <button type="submit" id="btn-enviar">Enviar</button> <br> <br>
 
-            <!-- <input type="text" id="resposta_bot" > -->
+
              <div id="resposta_bot"></div>
         </form>
     </main>
@@ -59,10 +60,7 @@
 
     <script>
 
-// Script para tela de login
 
-
-        // const cad = document.getElementById("btn-cadastrar");
 
 
     <!--Script para o tema escuro gambiarradinho-->
@@ -85,75 +83,6 @@
                 localStorage.setItem("tema", "light");
             }
         });
-
-        // javascript do carrinho//
-        // document.addEventListener("DOMContentLoaded", () => {
-        //     let carrinho = [];
-        //     let total = 0;
-        //     const abrirCarrinhoBtn = document.getElementById("abrir-carrinho");
-        //     const fecharCarrinhoBtn = document.getElementById("fechar-carrinho");
-        //     const limparCarrinhoBtn = document.getElementById("limpar-carrinho");
-        //     const finalizarCompraBtn = document.getElementById("finalizar-compra");
-        //     const carrinhoMenu = document.getElementById("carrinho");
-        //     const listaCarrinho = document.getElementById("lista-carrinho");
-        //     const totalCarrinho = document.getElementById("total-carrinho");
-
-        //     abrirCarrinhoBtn.onclick = () => carrinhoMenu.classList.add("aberto");
-        //     fecharCarrinhoBtn.onclick = () => carrinhoMenu.classList.remove("aberto");
-
-        //     window.adicionarCarrinho = (nome, preco) => {
-        //         carrinho.push({ nome, preco });
-        //         total += preco;
-        //         atualizarCarrinho();
-        //     };
-
-        //     function removerItem(index) {
-        //         total -= carrinho[index].preco;
-        //         carrinho.splice(index, 1);
-        //         atualizarCarrinho();
-        //     }
-        //     function atualizarCarrinho() {
-        //         listaCarrinho.innerHTML = "";
-
-        //         carrinho.forEach((item, index) => {
-        //             let li = document.createElement("li");
-
-        //             li.innerHTML = `
-        //         ${item.nome} - R$ ${item.preco.toFixed(2)}
-        //         <button class="remover-item" onclick="removerItem(${index})">X</button>
-        //     `;
-
-        //             listaCarrinho.appendChild(li);
-        //         });
-
-        //         totalCarrinho.textContent = total.toFixed(2);
-        //     }
-
-        //     limparCarrinhoBtn.onclick = () => {
-        //         carrinho = [];
-        //         total = 0;
-        //         atualizarCarrinho();
-        //     };
-
-        //     finalizarCompraBtn.onclick = () => {
-        //         if (carrinho.length === 0) {
-        //             alert("Carrinho vazio!");
-        //             return;
-        //         }
-
-        //         alert("Sua compra foi finalizada! Valeu por fortalecer a OGKARMA");
-
-        //         carrinho = [];
-        //         total = 0;
-        //         atualizarCarrinho();
-        //     };
-
-        //     window.removerItem = removerItem;
-        // });
-
-
-
-
 
         let aguardandoResposta = false;
         const historicoChat = []
@@ -210,7 +139,7 @@
                     role: "model", parts: [{ text: data.resposta }]
                 });
 
-            // document.getElementById('resposta_bot').value = data.resposta;
+          
             
         } catch (erro) {
             document.getElementById("resposta_bot").innerHTML =
@@ -233,5 +162,6 @@
         
 
     </script>
+    <script src="1ogkarmaauth.js"></script>
 </body>
 </html>
