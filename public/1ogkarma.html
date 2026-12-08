@@ -15,20 +15,21 @@
         <div class="logo">OG KARMA</div>
         <ul class="menu">
             <li><a href="1ogkarma.html">Início</a></li>
-            <li><a href="#catalogo">Destaques</a></li>
+            <li><a href="#catalogo">Últimos produtos</a></li>
             <li><a href="1ogkarmaroupa.html">Roupas</a></li>
             <li><a href="1ogkarmapecas.html">Skate</a></li>
+            <li><a href="1ogkarmalogin.html" id="menu-conta" class="menu-login">👤 Entrar / Cadastre-se</a></li>
             <!-- <li><a href="1ogkarmacontato.html">Duvidas</a></li> -->
         </ul>
     </nav>
 
-    <!-- Secção Hero Estilizada -->
+
     <section class="hero-section" id="inicio">
         <div class="hero-content-wrapper">
             <div class="slide-content">
                 <h1 class="hero-title">OG KARMA</h1>
                 <p class="hero-subtitle">Seu estilo, sua vibe, seu skate!</p>
-                <a href="#catalogo"><button class="cta-button">Ver Destaques</button></a>
+                <a href="#catalogo"><button class="cta-button">Ver Últimos Produtos</button></a>
             </div>
             <div class="slide-content">
                 <h1 class="hero-title">Streetwear Autêntico</h1>
@@ -43,18 +44,17 @@
         </div>
     </section>
 
-    <!-- Catálogo de Destaques Alternados -->
     <section id="catalogo" class="catalogo-section">
         <div class="container">
             <header class="catalogo-header" style="padding-bottom: 15px;">
-                <h1>Destaques OG KARMA</h1>
-                <p>Os melhores produtos de Moda Street & Peças de Skate</p>
+                <h1>Últimos Produtos</h1>
+                <p>Últimas unidades de Moda Street & Peças de Skate. Corre que está acabando!</p>
             </header>
             <div class="produtos-grid" id="produtos-grid"></div>
         </div>
     </section>
 
-    <!-- MODAL ESTILO CBSKATESHOP -->
+
     <div id="modal-produto" class="modal-overlay">
         <div class="modal-card">
             <button class="modal-fechar" onclick="fecharModal()">&times;</button>
@@ -71,19 +71,20 @@
                     <div class="tamanhos-container" id="modal-tamanhos-lista"></div>
                 </div>
 
+                <div id="modal-estoque" style="font-size:.85rem;margin:6px 0 10px;opacity:.85"></div>
                 <div class="modal-acoes">
                     <div class="quantidade-box">
                         <button onclick="alterarQtd(-1)">-</button>
                         <span id="modal-qtd">1</span>
                         <button onclick="alterarQtd(1)">+</button>
                     </div>
-                    <button class="btn-modal-comprar" onclick="adicionarCarrinhoModal()">Comprar</button>
+                    <button id="btn-modal-comprar" class="btn-modal-comprar" onclick="adicionarCarrinhoModal()">Comprar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Sistema do Carrinho -->
+
     <div id="carrinho" class="carrinho">
         <h2>Carrinho</h2>
         <ul id="lista-carrinho"></ul>
@@ -107,6 +108,62 @@
         let carrinhoGlobal = [];
         let totalGlobal = 0;
         let atualizarCarrinhoGlobal = () => {};
+
+
+        function qtdEstoque(p) {
+            const chave = Object.keys(p).find(k => /quant|estoque|qtd/i.test(k));
+            if (!chave) return null; // campo não encontrado: sem limite
+            const n = parseInt(p[chave], 10);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function ajustarEstoque(linhas, grupos) {
+            linhas.forEach(p => {
+                const g = grupos[p.nome_produto];
+                const q = qtdEstoque(p);
+                if (!g || q === null) return;
+                const chave = p.tamanho_produto || '__unico__';
+                g.estoque[chave] = (g.estoque[chave] || 0) + q;
+            });
+            Object.values(grupos).forEach(g => {
+                if (Object.keys(g.estoque).length === 0) return;
+                g.tamanhosDisponiveis = g.tamanhosDisponiveis.filter(t => (g.estoque[t] || 0) > 0);
+                g.esgotado = Object.values(g.estoque).reduce((a, b) => a + b, 0) <= 0;
+            });
+        }
+
+        function limiteEstoque(produto, tam) {
+            if (!produto || !produto.estoque || Object.keys(produto.estoque).length === 0) return Infinity;
+            if (tam in produto.estoque) return produto.estoque[tam];
+            return Object.values(produto.estoque).reduce((a, b) => a + b, 0);
+        }
+
+        function disponivelModal() {
+            if (!produtoModalAtual) return 0;
+            const noCarrinho = carrinhoGlobal.filter(i => i.nome === produtoModalAtual.nome_produto && i.tamanho === tamanhoModalAtual).length;
+            return limiteEstoque(produtoModalAtual, tamanhoModalAtual) - noCarrinho;
+        }
+
+        function atualizarQtdModal() {
+            const disp = disponivelModal();
+            const aviso = document.getElementById("modal-estoque");
+            const botao = document.getElementById("btn-modal-comprar");
+            quantidadeModalAtual = Math.max(1, Math.min(quantidadeModalAtual, disp === Infinity ? quantidadeModalAtual : disp));
+            document.getElementById("modal-qtd").textContent = quantidadeModalAtual;
+            if (disp === Infinity) { aviso.textContent = ""; botao.disabled = false; botao.style.opacity = ""; return; }
+            if (disp < 1) {
+                aviso.textContent = "Você já colocou todo o estoque disponível no carrinho.";
+                botao.disabled = true; botao.style.opacity = "0.5";
+            } else {
+                aviso.textContent = disp === 1 ? "Última unidade em estoque!" : "Disponível em estoque: " + disp;
+                botao.disabled = false; botao.style.opacity = "";
+            }
+        }
+
+        function botaoComprar(produto) {
+            if (produto.esgotado) return `<button class="btn-pedido" disabled style="opacity:.5;cursor:not-allowed">Esgotado</button>`;
+            return `<button class="btn-pedido" onclick="abrirModal('${produto.nome_produto}')">Comprar</button>`;
+        }
 
         function selecionarTamanho(nomeProduto, tamanho, elementoBtn) {
             tamanhosSelecionados[nomeProduto] = tamanho;
@@ -155,6 +212,7 @@
                 });
             }
 
+            atualizarQtdModal();
             document.getElementById("modal-produto").classList.add("ativo");
         }
 
@@ -164,6 +222,8 @@
             const container = elementoBtn.parentElement;
             container.querySelectorAll('.btn-tamanho').forEach(b => b.classList.remove('selecionado'));
             elementoBtn.classList.add('selecionado');
+            quantidadeModalAtual = 1;
+            atualizarQtdModal();
         }
 
         function fecharModal() {
@@ -173,11 +233,14 @@
         function alterarQtd(valor) {
             quantidadeModalAtual += valor;
             if (quantidadeModalAtual < 1) quantidadeModalAtual = 1;
-            document.getElementById("modal-qtd").textContent = quantidadeModalAtual;
+            const disp = disponivelModal();
+            if (quantidadeModalAtual > disp) quantidadeModalAtual = Math.max(1, disp);
+            atualizarQtdModal();
         }
 
         function adicionarCarrinhoModal() {
             if (!produtoModalAtual) return;
+            if (disponivelModal() < quantidadeModalAtual) { atualizarQtdModal(); return; }
             const precoItem = produtoModalAtual.preco_produto || produtoModalAtual.preço_produto || 0;
             
             for (let i = 0; i < quantidadeModalAtual; i++) {
@@ -194,12 +257,15 @@
             document.getElementById("carrinho").classList.add("aberto");
         }
 
-        // Busca simultânea e agrupamento correto para exibir tamanhos na home
+  
         Promise.all([
             fetch("/produtos").then(res => res.json()).catch(() => []),
             fetch("/roupas").then(res => res.json()).catch(() => [])
         ]).then(([pecas, roupas]) => {
-            const todos = [...pecas, ...roupas];
+            const todasLinhas = [...pecas, ...roupas];
+
+            const temCampoEstoque = todasLinhas.some(p => qtdEstoque(p) !== null);
+            const todos = temCampoEstoque ? todasLinhas.filter(p => qtdEstoque(p) === 1) : todasLinhas;
             const shapeGrid = document.getElementById("produtos-grid");
             shapeGrid.innerHTML = "";
 
@@ -208,7 +274,8 @@
                 if (!produtosAgrupadosGlobal[p.nome_produto]) {
                     produtosAgrupadosGlobal[p.nome_produto] = {
                         ...p,
-                        tamanhosDisponiveis: []
+                        tamanhosDisponiveis: [],
+                        estoque: {}
                     };
                 }
                 const tamVal = p.tamanho_produto;
@@ -217,25 +284,15 @@
                 }
             });
 
+            ajustarEstoque(todos, produtosAgrupadosGlobal);
             const listaProdutos = Object.values(produtosAgrupadosGlobal);
 
-            const pegarUmPorTipo = (termos) => {
-                return listaProdutos.find(p => {
-                    const t = (p.tipo_produto || '').toLowerCase();
-                    const n = (p.nome_produto || '').toLowerCase();
-                    const img = (p.img_produto || '').toLowerCase();
-                    return termos.some(termo => t.includes(termo) || n.includes(termo) || img.includes(termo));
-                });
-            };
+            // 6 produtos (os que têm só 1 unidade)
+            const destaquesFiltrados = listaProdutos.slice(0, 6);
 
-            const destaquesFiltrados = [
-                pegarUmPorTipo(['shape', 'skate']),
-                pegarUmPorTipo(['truck']),
-                pegarUmPorTipo(['camisa', 'tshirt']),
-                pegarUmPorTipo(['calca', 'calça']),
-                pegarUmPorTipo(['roda']),
-                pegarUmPorTipo(['touca', 'chapeu', 'chapéu', 'bone', 'boné'])
-            ].filter(Boolean);
+            if (destaquesFiltrados.length === 0) {
+                shapeGrid.innerHTML = "<p style='text-align:center;width:100%'>Nenhum produto com última unidade no momento.</p>";
+            }
 
             destaquesFiltrados.forEach(produto => {
                 let imagemSrc = produto.img_produto;
@@ -276,8 +333,9 @@
                         <h3>${produto.nome_produto}</h3>
                         <p>Marca: ${produto.marca_produto || 'OG KARMA'} | Cor: ${produto.cor_produto || 'N/A'}</p>
                         ${htmlTamanhos}
+                        <p style="color:#c0392b;font-weight:600;font-size:.85rem;margin:4px 0">🔥 Última unidade</p>
                         <p class="preco">R$ ${precoVal.toFixed(2)}</p>
-                        <button class="btn-pedido" onclick="abrirModal('${produto.nome_produto}')">Comprar</button>
+                        ${botaoComprar(produto)}
                     </div>
                 `;
             });
@@ -364,5 +422,6 @@
             window.removerItem = removerItem;
         });
     </script>
+    <script src="1ogkarmaauth.js"></script>
 </body>
 </html>
