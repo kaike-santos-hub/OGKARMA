@@ -90,7 +90,7 @@
         <ul id="lista-carrinho"></ul>
         <p class="total">Total: R$ <span id="total-carrinho">0.00</span></p>
         <button id="limpar-carrinho" class="btn-carrinho-extra">🗑️ Limpar Carrinho</button>
-        <button id="finalizar-compra" class="btn-carrinho-extra">✔ Finalizar Compra</button>
+        <button id="finalizar-compra" class="btn-carrinho-extra">✔ Iniciar Compra</button>
         <button id="fechar-carrinho" class="fechar-carrinho">Fechar</button>
     </div>
 
@@ -413,15 +413,18 @@
                         alert("Carrinho vazio!");
                         return;
                     }
-                    alert("Sua compra foi finalizada! Valeu por fortalecer a OGKARMA");
-                    carrinhoGlobal = [];
-                    totalGlobal = 0;
-                    atualizarCarrinho();
+                    document.getElementById("carrinho").classList.remove("aberto");
+                    OGCheckout.abrir(carrinhoGlobal, () => {
+                        carrinhoGlobal = [];
+                        totalGlobal = 0;
+                        atualizarCarrinho();
+                    });
                 };
             }
             window.removerItem = removerItem;
         });
     </script>
     <script src="1ogkarmaauth.js"></script>
+    <script src="1ogkarmacheckout.js"></script>
 </body>
 </html>
