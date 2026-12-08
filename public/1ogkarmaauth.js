@@ -1,8 +1,6 @@
-/* OG KARMA - autenticação com Supabase
-   Carrega o SDK sozinho, então basta incluir este arquivo nas páginas. */
 const OGAuth = (() => {
     const SUPABASE_URL = "https://pqewmpymbzjmagqnvbtl.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_9_IYbrZ1NUL1-7u5y1DxZw_20JkSzdw"; // chave pública (segura no front-end)
+    const SUPABASE_KEY = "sb_publishable_9_IYbrZ1NUL1-7u5y1DxZw_20JkSzdw"; 
     const SDK_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
     const CHAVE_LEMBRAR = "ogk_lembrar";
     const CHAVE_SB = "sb-" + new URL(SUPABASE_URL).hostname.split(".")[0] + "-auth-token";
